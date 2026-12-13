@@ -17,15 +17,18 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Isolate the SDK used by the lock files
+      - name: Read the exact SDK version used by the lock files
+        id: sdk
         shell: pwsh
         run: |
           "DOTNET_INSTALL_DIR=$env:RUNNER_TEMP\pc-pulse-dotnet" >> $env:GITHUB_ENV
+          $version = (Get-Content -LiteralPath global.json -Raw | ConvertFrom-Json).sdk.version
+          "version=$version" >> $env:GITHUB_OUTPUT
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          global-json-file: global.json
+          dotnet-version: ${{ steps.sdk.outputs.version }}
           skip-lts-prepass: true
 
       - name: Build, test, and package Windows x64
