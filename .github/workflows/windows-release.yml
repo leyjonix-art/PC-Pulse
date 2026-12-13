@@ -1,0 +1,51 @@
+name: Build Windows release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Build, test, and package Windows x64
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path -LiteralPath $compiler -PathType Leaf)) {
+            throw 'Inno Setup 6 is missing from the Windows runner.'
+          }
+          .\build.ps1 -InnoCompiler $compiler
+
+          $core = (Get-Content -LiteralPath 'dist/core-results.json' -Raw | ConvertFrom-Json).passed
+          $integration = (Get-Content -LiteralPath 'dist/integration-results.json' -Raw | ConvertFrom-Json).passed
+          @(
+            "Source commit: $env:GITHUB_SHA"
+            "Core checks passed: $core"
+            "Integration checks passed: $integration"
+          ) | Out-File -LiteralPath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Upload Windows release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: PC-Pulse-Windows-x64
+          path: |
+            dist/Diviia_Monitor_Setup_x64.exe
+            dist/Diviia_Monitor_Portable_x64.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
