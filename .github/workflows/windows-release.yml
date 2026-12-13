@@ -10,15 +10,17 @@ jobs:
   build:
     runs-on: windows-2025
     timeout-minutes: 20
-    env:
-      # Use only the SDK pinned for the checked-in NuGet lock files.
-      DOTNET_INSTALL_DIR: ${{ runner.temp }}/pc-pulse-dotnet
 
     steps:
       - name: Check out source
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Isolate the SDK used by the lock files
+        shell: pwsh
+        run: |
+          "DOTNET_INSTALL_DIR=$env:RUNNER_TEMP\pc-pulse-dotnet" >> $env:GITHUB_ENV
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
