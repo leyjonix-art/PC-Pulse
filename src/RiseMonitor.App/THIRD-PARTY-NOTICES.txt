@@ -1,0 +1,33 @@
+DIVIIA MONİTÖR — THIRD PARTY NOTICES
+
+LibreHardwareMonitor 0.9.6-rise.2+7faa1af (pinned development source, Rise modifications)
+https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/7faa1af1fb3c2c307186c60162035d42bf3b5a48
+Copyright LibreHardwareMonitor and Contributors. License: MPL-2.0.
+Complete modified source is provided in KaynakKod.zip/src/vendor/LibreHardwareMonitor.
+Additional third-party source is included in KaynakKod.zip/third-party-source.
+KaynakKod.zip accompanies the application in both installer and portable packages.
+See LICENSES/LibreHardwareMonitor-MPL-2.0.txt and LICENSES/LibreHardwareMonitor-THIRD-PARTY-NOTICES.txt.
+
+PawnIO 2.2.0 — unmodified official signed installer and modules
+https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0
+Copyright namazso. GPL-2.0 with the project's stated special exception.
+See LICENSES/PawnIO-GPL-2.0.txt and LICENSES/PawnIO-NOTICE.md for the exception.
+The application prepares the driver automatically after an administrator launch.
+PawnIO 2.2.0, its PawnPP submodule and PawnIO.Modules 0.2.11 sources are in
+KaynakKod.zip/third-party-source.
+
+QRCoder 1.7.0
+https://github.com/codebude/QRCoder
+MIT. Copyright Raffael Herrmann; Shane Krueger.
+
+Microsoft .NET 10, ASP.NET Core, Windows Forms, System.Management and related libraries
+https://github.com/dotnet
+MIT and applicable third-party notices. Runtime license and notices accompany the runtime.
+
+Sensor-library transitive dependencies include HidSharp 2.6.4, DiskInfoToolkit 2.1.4,
+RAMSPDToolkit-NDD 1.6.1, BlackSharp.Core 1.2.0, Mono.Posix.NETStandard 1.0.0 and Microsoft libraries.
+Exact dependency versions and notices are retained in source package lockfiles and LICENSES.
+
+Anton display font — unmodified, bundled for offline use
+https://github.com/google/fonts/tree/main/ofl/anton
+SIL Open Font License 1.1. See LICENSES/Anton-OFL.txt.

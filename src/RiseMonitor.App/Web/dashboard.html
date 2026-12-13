@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c111b"><title>Diviia Monitör</title>
+<style>
+@font-face{font-family:RiseDisplay;src:url('/assets/anton.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--bg:#0c111b;--panel:#131c29;--line:#263345;--text:#edf3fa;--muted:#98aabd;--accent:#60dcc3;--amber:#efbd72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'Segoe UI',system-ui,sans-serif}button,input,a{font:inherit}button,a.button{border:1px solid var(--line);background:#182335;color:var(--text);border-radius:9px;padding:9px 13px;text-decoration:none;cursor:pointer}button:hover,a.button:hover{border-color:#5f8396}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{max-width:1260px;margin:auto;padding:26px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.mark{display:grid;place-items:center;border-radius:12px;width:46px;height:46px;color:var(--accent);background:#173a39;font-size:28px}.brand h1{margin:0;font:400 31px/1.3 RiseDisplay,'Arial Narrow',sans-serif;letter-spacing:1px}.brand p{margin:2px 0 0;font-size:11px;color:var(--muted)}.tools{display:flex;gap:8px}.tools>*{font-size:12px}.livebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.status{color:var(--accent)}.status:before{content:'●';font-size:9px;margin-right:8px}.status.warning{color:var(--amber)}
+.notices:empty{display:none}.notices{display:grid;gap:6px;margin:8px 0 15px}.notice{background:#342a1b;border:1px solid #635139;color:#f2d5a7;padding:10px 13px;border-radius:8px;font-size:12px}.notice.test{background:#38213f;border-color:#a86db7;color:#eed0ff}.toolbar{margin:8px 0 20px}.search{width:100%;border:1px solid var(--line);background:#101925;color:var(--text);border-radius:9px;padding:10px 13px}.search::placeholder{color:#8799ad}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0;overflow:hidden}.cardhead{padding:18px 18px 13px;min-height:107px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--accent);margin-bottom:6px}.card h2{margin:0;font:400 21px/1.4 RiseDisplay,'Arial Narrow',sans-serif;letter-spacing:.3px;overflow-wrap:anywhere}.spec{margin-top:6px;font-size:12px;color:var(--muted);min-height:18px}.spec:empty{display:none}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 18px 13px;gap:6px 10px}.metric{min-width:0;padding:8px 0}.metric label{font-size:11px;color:var(--muted);display:block;overflow-wrap:anywhere}.reading{font-size:29px;line-height:1.5;font-variant-numeric:tabular-nums;letter-spacing:-.7px;white-space:nowrap}.reading small{font-size:12px;color:var(--muted);margin-left:4px;letter-spacing:0}.metric.empty .reading{color:#7d8b9e}.bar{height:3px;max-width:94%;margin-top:5px;background:#263a48;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);width:var(--width);transition:width .5s}.card[data-category=disk]>.metrics>.metric[data-key=usage]{grid-column:1/-1}.card[data-category=disk]>.metrics>.metric[data-key=usage] .bar{max-width:100%}.card[data-category=disk] .reading{font-size:25px}
+.more{border-top:1px solid var(--line)}summary{cursor:pointer;list-style:none;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--accent);font-size:12px}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-size:17px;line-height:1}.more[open]>summary:after{content:'−'}.less-label{display:none}.more[open] .more-label{display:none}.more[open] .less-label{display:inline}.detailbody{padding:0 18px 17px}.section-title{font-size:10px;letter-spacing:1px;color:var(--accent);margin:16px 0 3px}.section-title:first-child{margin-top:2px}.detailrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #213041;font-size:12px}.detailrow:last-child{border-bottom:0}.detailname{color:#b7c7d8;overflow-wrap:anywhere}.detailvalue{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.detailvalue small{color:var(--muted);margin-left:4px;font-size:11px}.property .detailvalue{white-space:normal;overflow-wrap:anywhere;max-width:190px}.module{color:#b7c7d8;font-size:12px;padding:8px 0;overflow-wrap:anywhere}.empty-state{padding:50px 20px;text-align:center;grid-column:1/-1;color:var(--muted)}.empty-state strong{display:block;color:var(--text);margin-bottom:8px}
+@media(max-width:980px){.shell{padding:22px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shell{padding:17px 13px}.top{align-items:flex-start;margin-bottom:16px}.brand{gap:9px}.brand h1{font-size:25px}.mark{width:37px;height:37px;font-size:24px}.brand p{font-size:10px}.tools{gap:5px}.tools>*{font-size:11px;padding:7px 9px}.tools .diaglink{display:none}.livebar{font-size:11px}.toolbar{margin:7px 0 16px}.search{font-size:12px}.grid{grid-template-columns:1fr;gap:13px}.cardhead{min-height:0;padding-bottom:12px}.card h2{font-size:21px}.metrics{padding-bottom:14px}.metric{padding:5px 0}.reading{font-size:29px}}
+@media(orientation:landscape) and (max-height:600px) and (min-width:650px){.shell{padding:14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.reading,.card[data-category=disk] .reading{font-size:21px}.cardhead{padding:13px;min-height:100px}.card h2{font-size:18px}.metrics,.detailbody{padding-left:13px;padding-right:13px}summary{padding:11px 13px}.brand p{display:none}.top{margin-bottom:10px}.detailrow{font-size:11px;gap:7px}.spec{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.toolbar{display:flex;gap:10px}.search{min-width:0;flex:1}.storage-toggle{white-space:nowrap;color:var(--accent);font-size:12px}.card[data-category=power]{grid-column:span 2}.card[data-category=power]>.metrics{grid-template-columns:1fr}.card[data-category=power] .cardhead{min-height:84px}.power-tag{display:inline-block;font-size:10px;letter-spacing:.2px;margin-left:9px;color:var(--amber)}.power-note{font-size:11px;color:var(--muted);margin:12px 0 0}.power-setting{display:flex;align-items:center;justify-content:flex-end;gap:5px}.power-setting input{width:68px;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);padding:5px;text-align:right;font:inherit}.power-kind{display:block;font-size:10px;color:var(--accent)}.estimated .power-kind{color:var(--amber)}.power-shared{opacity:.65}.reset-power{font-size:11px;margin-top:12px}.top .brand h1{letter-spacing:.4px}.tools button{font-size:19px;line-height:1}.metrics:has(>.metric:only-child){grid-template-columns:1fr}
+@media(max-width:600px){.card[data-category=power]{grid-column:auto}.toolbar{gap:7px}.storage-toggle{padding:8px;font-size:11px}.card[data-category=power] .cardhead{min-height:0}.top .brand h1{font-size:27px}}
+</style><link rel="stylesheet" href="/assets/themes.css"></head><body><main class="shell">
+<header class="top"><div class="brand"><svg class="brand-symbol" viewBox="0 0 52 54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M26 3 49 43 39 49 26 45 13 49 3 43Z M26 13 41 40 26 36 11 40Z M26 3V13 M3 43 11 40 M49 43 41 40 M26 36V45"/><path d="m26 21 8 14-8-3-8 3Z" fill="currentColor" fill-opacity=".28"/></g></svg><h1>Diviia <small>Monitör</small></h1></div><nav class="tools" aria-label="Görünüm ayarları">
+<button id="devices-toggle" class="devices-toggle" type="button" aria-pressed="false" aria-controls="dashboard" title="Donanım ve depolama"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2"/><rect x="7" y="7" width="6" height="6"/><path d="M1 7h3M1 13h3M16 7h3M16 13h3M7 1v3M13 1v3M7 16v3M13 16v3"/></svg><span>Donanım ve depolama</span></button>
+<details class="theme-menu" id="theme-menu" open><summary aria-label="Tema seçimi" title="Tema seçimi"><i class="current-swatch" aria-hidden="true"></i><span class="theme-current">Zümrüt</span><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></summary><div class="theme-options" aria-label="Tema seçimi"><button class="theme-choice" type="button" data-theme-choice="emerald" aria-pressed="true" style="--swatch:#31e86b"><i aria-hidden="true"></i><span>Zümrüt</span></button>
+<button class="theme-choice" type="button" data-theme-choice="amethyst" aria-pressed="false" style="--swatch:#df64ff"><i aria-hidden="true"></i><span>Mor</span></button>
+<button class="theme-choice" type="button" data-theme-choice="crimson" aria-pressed="false" style="--swatch:#ff425b"><i aria-hidden="true"></i><span>Kızıl</span></button>
+<button class="theme-choice" type="button" data-theme-choice="frost" aria-pressed="false" style="--swatch:#ffffff"><i aria-hidden="true"></i><span>Beyaz</span></button>
+<button class="theme-choice" type="button" data-theme-choice="cyan" aria-pressed="false" style="--swatch:#00d9ff"><i aria-hidden="true"></i><span>Siyan</span></button>
+<button class="theme-choice" type="button" data-theme-choice="gold" aria-pressed="false" style="--swatch:#e6b83f"><i aria-hidden="true"></i><span>Altın</span></button></div></details>
+<button id="fullscreen" class="fullscreen-button" type="button" aria-label="Tam ekran" title="Tam ekran">⛶</button></nav></header><div class="content"><section id="notices" class="notices" aria-label="Okuma uyarıları"></section><section id="overview" aria-label="Sistem göstergeleri"></section><div id="detail-navigation" class="detail-navigation" hidden><button id="back-to-monitor" type="button">← Göstergelere dön</button><h2 id="details-title">Donanım ve depolama</h2></div>
+<section id="dashboard" class="grid"><div class="empty-state"><strong>Donanım hazırlanıyor</strong></div></section>
+</div></main><script nonce="__NONCE__" src="/assets/presentation.js"></script><script nonce="__NONCE__">
+(()=>{'use strict';
+const token='__TOKEN__',grid=document.getElementById('dashboard'),notices=document.getElementById('notices'),devicesToggle=document.getElementById('devices-toggle'),overview=document.getElementById('overview'),themeMenu=document.getElementById('theme-menu');
+const categories={cpu:'İŞLEMCİ',gpu:'EKRAN KARTI',ram:'BELLEK',motherboard:'ANAKART',disk:'DEPOLAMA',psu:'GÜÇ',other:'DİĞER'};
+const labels={usage:'Kullanım',temperature:'Sıcaklık',power:'Güç',frequency:'Frekans',vram:'VRAM kullanımı',vrm:'VRM sıcaklığı',used:'Kullanılan bellek',available:'Kullanılabilir bellek','read-rate':'Okuma','write-rate':'Yazma','input-power':'Giriş gücü','output-power':'Çıkış gücü','reported-power':'Güç'};
+const sensorNames={'GPU Hot Spot':'En sıcak nokta','GPU Memory Junction':'VRAM sıcaklığı','GPU Memory':'Bellek','GPU Memory Used':'Kullanılan VRAM','GPU Memory Total':'Toplam VRAM','GPU Memory Free':'Boş VRAM','Memory Clock':'Bellek frekansı','Bus Speed':'Veri yolu frekansı','Used Space':'Dolu alan','Life':'Disk sağlığı','Data Read':'Toplam okuma','Data Written':'Toplam yazma','Percentage Used':'Kullanılan dayanıklılık','Total Bytes Read':'Toplam okuma','Total Bytes Written':'Toplam yazma','Power On Hours':'Çalışma süresi','Core (SVI2 TFN)':'Çekirdek voltajı','SoC (SVI2 TFN)':'SoC voltajı','CPU Fan':'CPU fanı','System Fan':'Sistem fanı','GPU Fan':'GPU fanı','Motherboard':'Anakart','System':'Sistem','Composite Temperature':'Sıcaklık','Temperature':'Sıcaklık'};
+let lastData=null,lastReceived=0,fetching=false,timer=0,expired=false;
+let overrides={};
+let view='monitor',detailFocus=null,theme='emerald',history=[],lastHistoryTime=null;
+try{const stored=JSON.parse(localStorage.getItem('diviia.power')||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))overrides=stored;}catch{}
+const themeNames=['emerald','amethyst','crimson','frost','cyan','gold'];
+try{const saved=localStorage.getItem('diviia.theme');if(themeNames.includes(saved))theme=saved;}catch{}
+function applyTheme(next){theme=next;document.documentElement.dataset.theme=next;document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===next)));const chosen=document.querySelector('[data-theme-choice="'+next+'"]');themeMenu.querySelector('.theme-current').textContent=chosen.textContent;themeMenu.style.setProperty('--current-swatch',chosen.style.getPropertyValue('--swatch'));themeMenu.querySelector('summary').setAttribute('aria-label','Tema seçimi: '+chosen.textContent);document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{localStorage.setItem('diviia.theme',next);}catch{}}
+applyTheme(theme);
+const opened=new Set(),seenFans=new Set(),boardChannels=new Map();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const valid=x=>typeof x==='number'&&Number.isFinite(x);
+const number=(x,d=1)=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:d}).format(x);
+
+function value(x,unit){if(!valid(x))return '—';if(unit==='B/s'){if(x>=1048576)return number(x/1048576)+'<small>MiB/s</small>';if(x>=1024)return number(x/1024)+'<small>KiB/s</small>';}return number(x,unit==='RPM'||unit==='MHz'?0:unit==='V'?2:1)+'<small>'+esc(unit)+'</small>';}
+function friendly(s){return sensorNames[s.name]||s.name.replace(/^Temperature #?(\d+)$/,'Sıcaklık $1').replace(/^Voltage #?(\d+)$/,'Voltaj $1').replace(/^Fan #?(\d+)$/,'Fan $1');}
+const source=s=>[s.provider,s.hardwareName,s.name,s.detail].filter(Boolean).join(' · ');
+const missing=(key,unit,label=labels[key])=>({key,label,unit,value:null});
+const measured=(s,key,label=friendly(s))=>({key,label,unit:s.unit,value:s.value,sensorId:s.id,source:source(s)});
+const get=(d,key,unit)=>(d.metrics||[]).find(m=>m.key===key)||missing(key,unit);
+function named(d,key,names){for(const name of names){const matches=d.sensors.filter(s=>s.type==='Temperature'&&s.kind!=='Specification'&&s.name.toLowerCase()===name.toLowerCase());if(matches.length>1)return missing(key,'°C');if(matches.length===1)return measured(matches[0],key,labels[key]);}return missing(key,'°C');}
+function boardTemperature(d){
+const names=['Motherboard','System','Mainboard'];
+// A named board sensor keeps priority even when its current reading is missing.
+if(d.sensors.some(s=>s.type==='Temperature'&&s.kind!=='Specification'&&names.some(n=>n.toLowerCase()===s.name.toLowerCase())))return named(d,'temperature',names);
+// Generic channels can be shown in the summary under their own names. Their
+// physical location is not inferred from their value or relabeled as VRM/CPU.
+if(!boardChannels.has(d.id)){
+const channel=d.sensors.filter(s=>s.type==='Temperature'&&s.kind!=='Specification'&&/^Temperature #?\d+$/i.test(s.name)).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}))[0];
+if(channel)boardChannels.set(d.id,{id:channel.id,label:friendly(channel)});
+}
+const selected=boardChannels.get(d.id);
+if(!selected)return missing('temperature','°C');
+const sensor=d.sensors.find(s=>s.id===selected.id&&s.type==='Temperature'&&s.kind!=='Specification');
+return sensor?measured(sensor,'board-channel',selected.label):missing('board-channel','°C',selected.label);
+}
+function primary(d){switch(d.category){
+case 'cpu':case 'gpu':return [get(d,'usage','%'),get(d,'temperature','°C')];
+case 'ram':{const frequency=DiviiaModel.ramFrequency(d);if(!['live','partial'].includes(lastData?.state))frequency.value=null;return [get(d,'usage','%'),frequency];}
+case 'motherboard':{const vrm=named(d,'vrm',['VRM','VR MOS','MOS','VRM MOS','CPU VRM']);return [boardTemperature(d),...(valid(vrm.value)?[vrm]:[])];}
+case 'disk':return [get(d,'usage','%'),get(d,'read-rate','B/s'),get(d,'write-rate','B/s')];
+default:return d.metrics.slice(0,2);
+}}
+function metric(m){return '<div class="metric '+(valid(m.value)?'':'empty')+'" data-key="'+esc(m.key)+'"><label title="'+esc(m.source||m.label)+'">'+esc(labels[m.key]||m.label)+'</label><div class="reading">'+value(m.value,m.unit)+'</div>'+(m.unit==='%'&&valid(m.value)?'<div class="bar"><i style="--width:'+Math.max(0,Math.min(100,m.value))+'%"></i></div>':'')+'</div>';}
+function row(label,reading,attributes='',title=''){return '<div class="detailrow" '+attributes+' title="'+esc(title)+'"><span class="detailname">'+esc(label)+'</span><span class="detailvalue">'+reading+'</span></div>';}
+const metricRow=m=>row(labels[m.key]||m.label,value(m.value,m.unit),'data-key="'+esc(m.key)+'"',m.source);
+const sensorRow=s=>row(friendly(s),value(s.value,s.unit),'data-sensor="'+esc(s.id)+'"',source(s));
+const prop=(label,text,title='')=>text?'<div class="detailrow property" title="'+esc(title)+'"><span class="detailname">'+esc(label)+'</span><span class="detailvalue">'+esc(text)+'</span></div>':'';
+const section=(title,body)=>body?'<div class="section-title">'+esc(title)+'</div>'+body:'';
+function cpuFans(d,all){const own=d.sensors.filter(s=>s.type==='Fan');if(all.filter(x=>x.category==='cpu').length!==1)return own;return [...own,...all.filter(x=>x.category==='motherboard').flatMap(x=>x.sensors).filter(s=>s.type==='Fan'&&(s.state==='ok'||seenFans.has(s.id)))];}
+function details(d,main,all){const usedIds=new Set(main.map(m=>m.sensorId).filter(Boolean)),keys=new Set(main.map(m=>m.key));
+const secondary=d.category==='motherboard'?[]:d.metrics.filter(m=>!keys.has(m.key)&&!(d.category==='ram'&&m.unit==='°C'));secondary.forEach(m=>{if(m.sensorId)usedIds.add(m.sensorId);});
+let body=secondary.map(metricRow).join('');
+const familiar={
+cpu:s=>s.type==='Voltage'&&['Core (SVI2 TFN)','SoC (SVI2 TFN)','CPU Core','CPU VCore'].includes(s.name)||s.type==='Temperature'&&/^(CCD\d+ \(Tdie\)|Core Max)$/.test(s.name),
+gpu:s=>s.type==='Fan'||s.type==='Temperature'||s.type==='Clock'&&s.name==='GPU Memory'||s.type==='SmallData'&&/^GPU Memory (Used|Total|Free)$/.test(s.name),
+ram:s=>false,
+motherboard:s=>s.type==='Temperature'&&(!/^(VRM|VR MOS|MOS|VRM MOS|CPU VRM)$/i.test(s.name)||valid(s.value))||s.type==='Voltage'||s.type==='Fan'&&all.filter(x=>x.category==='cpu').length!==1,
+disk:s=>['Used Space','Life','Data Read','Data Written','Percentage Used','Total Bytes Read','Total Bytes Written','Power On Hours'].includes(s.name)};
+body+=d.sensors.filter(s=>!usedIds.has(s.id)&&s.kind!=='Specification'&&(familiar[d.category]?.(s)||!familiar[d.category]&&['Temperature','Power','Fan','Voltage'].includes(s.type))).map(sensorRow).join('');
+if(d.category==='cpu')body+=section('FANLAR',cpuFans(d,all).map(sensorRow).join(''));
+const p=d.properties||{};let hardware='';
+if(d.category==='cpu')hardware=prop('Çekirdek',p.NumberOfCores)+prop('İş parçacığı',p.NumberOfLogicalProcessors);
+if(d.category==='gpu')hardware=prop('Sürücü',p.DriverVersion);
+if(d.category==='ram'){
+hardware=prop('Bellek türü',p['Bellek türü']);
+const mods=Object.entries(p).filter(([k])=>/^Modül \d+$/.test(k));const fallback=Object.entries(p).filter(([k])=>/^RAM \d+$/.test(k));
+hardware+=(mods.length?mods:fallback).map(([k,v],i)=>'<div class="module">Modül '+(i+1)+' · '+esc(v)+(p['Modül '+(i+1)+' çalışma hızı']?' · '+esc(p['Modül '+(i+1)+' çalışma hızı']):'')+'</div>').join('');
+}
+if(d.category==='motherboard')hardware=prop('Üretici',p.Manufacturer)+prop('Sürüm',p.Version);
+if(d.category==='disk'){const size=Number(p.Size);hardware=prop('Tür',p['Disk türü'])+prop('Bağlantı',p['Bağlantı'])+prop('Kapasite',Number.isFinite(size)&&size>0?(size>=1e12?number(size/1e12)+' TB':number(size/1e9,0)+' GB'):'');}
+return body+section('DONANIM',hardware);
+}
+function card(d,all){const main=primary(d),body=details(d,main,all),p=d.properties||{};
+const badge=d.category==='disk'?(p['Disk türü']||(d.id.startsWith('/nvme/')?'SSD':'DEPOLAMA')):categories[d.category]||d.category;
+const spec=d.category==='ram'?(p['Bellek türü']||''):'';
+return '<article class="card" data-id="'+esc(d.id)+'" data-category="'+esc(d.category)+'"><div class="cardhead"><div class="eyebrow">'+esc(badge)+'</div><h2>'+esc(d.name)+'</h2>'+(spec?'<div class="spec" title="Windows / SMBIOS yapılandırması">'+esc(spec)+'</div>':'')+'</div><div class="metrics">'+main.map(metric).join('')+'</div><details class="more" data-detail="'+esc(d.id)+'" '+(opened.has(d.id)?'open':'')+'><summary aria-label="'+esc(d.name)+' ayrıntıları"><span><span class="more-label">Daha fazla</span><span class="less-label">Daha az</span></span></summary><div class="detailbody">'+body+'</div></details></article>';
+}
+function powerCard(data){const power=DiviiaModel.power(data,overrides),main=power.main;
+const estimate=main.kind==='Estimated';
+const rows=power.components.map(c=>'<div class="detailrow '+(c.kind==='Estimated'?'estimated ':'')+(!c.included?'power-shared':'')+'" data-component="'+esc(c.id)+'" title="'+esc(c.source)+'"><span class="detailname">'+esc(c.name)+'<span class="power-kind">'+(!c.included?esc(c.reason):c.kind==='Estimated'?'Tahmini':'Ölçülen')+'</span></span><span class="detailvalue">'+(c.kind==='Estimated'&&valid(c.value)?'<span class="power-setting">≈ <input type="number" min="0" max="5000" step="0.1" inputmode="decimal" data-estimate="'+esc(c.settingKey)+'" aria-label="'+esc(c.name)+' tahmini watt" value="'+Math.round(c.value*10)/10+'"> W</span>':value(c.value,'W'))+'</span></div>').join('');
+const note=main.kind==='Measured'?'PSU değeri sensörden okunur. Alttaki bileşenler bu değere yeniden eklenmez.':'CPU, GPU, RAM, anakart ve diskler. Tahmini değerleri buradan değiştirebilirsin; priz ölçümü değildir.';
+return '<article class="card" data-id="power-summary" data-category="power"><div class="cardhead"><div class="eyebrow">GÜÇ</div><h2>PSU / Watt</h2></div><div class="metrics"><div class="metric '+(valid(main.value)?'':'empty')+'" data-key="power-total"><label>'+esc(main.label)+(estimate?'<span class="power-tag">Tahmini</span>':'')+'</label><div class="reading">'+(estimate&&valid(main.value)?'≈ ':'')+value(valid(main.value)?Math.round(main.value):null,'W')+'</div></div></div><details class="more" data-detail="power-summary" '+(opened.has('power-summary')?'open':'')+'><summary aria-label="Güç ayrıntıları"><span><span class="more-label">Daha fazla</span><span class="less-label">Daha az</span></span></summary><div class="detailbody">'+rows+'<p class="power-note">'+note+'</p><button class="reset-power" type="button" data-reset-power>Varsayılan tahminler</button></div></details></article>';
+}
+function dial(reading,unit,label,maximum=100,estimated=false){
+const present=valid(reading),fraction=present?Math.max(0,Math.min(1,reading/maximum)):0;
+const point=(angle,r)=>({x:110+Math.sin(angle*Math.PI/180)*r,y:108-Math.cos(angle*Math.PI/180)*r});
+const begin=point(-130,89),end=point(130,89),arc='M'+begin.x+' '+begin.y+' A89 89 0 1 1 '+end.x+' '+end.y;
+const ticks=Array.from({length:27},(_,i)=>{const angle=-130+i*10,a=point(angle,i%5===0?72:77),b=point(angle,83);return '<line class="dial-tick '+(i%5===0?'major':'')+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>';}).join('');
+return '<svg class="dial" data-fraction="'+fraction+'" viewBox="0 0 220 204" role="img" aria-label="'+esc(label+': '+(present?(estimated?'yaklaşık ':'')+number(reading,0)+' '+unit:'ölçüm yok'))+'"><path class="dial-track" d="'+arc+'"/><path class="dial-light" d="'+arc+'" pathLength="100" stroke-dasharray="'+fraction*100+' 100"/>'+ticks+'<line class="dial-needle" x1="110" y1="108" x2="110" y2="38" style="transform:rotate('+(-130+fraction*260)+'deg)"/><circle class="dial-hub" cx="110" cy="108" r="3"/>'+'<text class="dial-caption" text-anchor="middle" x="110" y="150">'+esc(label)+'</text><text class="dial-number" text-anchor="middle" x="110" y="184">'+(present?(estimated?'≈ ':'')+number(reading,0):'—')+'<tspan class="dial-unit">'+(present?' '+esc(unit):'')+'</tspan></text><text class="dial-scale" x="36" y="169">0</text><text class="dial-scale" text-anchor="end" x="190" y="169">'+esc(maximum+(unit==='W'?' W':''))+'</text></svg>';
+}
+function gauge(d,label,reading,secondary){return '<article class="gauge '+(valid(reading.value)?'':'unavailable')+'" data-gauge="'+esc(d.category)+'" data-device="'+esc(d.id)+'">'+dial(reading.value,reading.unit,label)+'<div class="gauge-secondary">'+secondary+'</div><div class="gauge-name" title="'+esc(d.name)+'">'+esc(d.name)+'</div><button type="button" class="gauge-button" data-open-device="'+esc(d.id)+'">Daha fazla</button></article>';}
+function drawHistory(data){
+const time=data.sampledAt?Date.parse(data.sampledAt):NaN,available=['live','partial'].includes(data.state),cpu=(data.devices||[]).find(d=>d.category==='cpu'),gpu=(data.devices||[]).find(d=>d.category==='gpu');
+if(available&&Number.isFinite(time)&&time!==lastHistoryTime){history.push({time,cpu:get(cpu||{metrics:[]},'usage','%').value,gpu:get(gpu||{metrics:[]},'usage','%').value});lastHistoryTime=time;}
+else if(!available){history=[];}
+history=history.filter(p=>p.time>=Date.now()-60000).slice(-65);
+const end=Date.now(),start=end-60000,x=t=>29+Math.max(0,Math.min(1,(t-start)/60000))*278,y=v=>118-Math.max(0,Math.min(100,v))*1.04;
+function line(key){let lift=true,result='';for(const p of history){if(!valid(p[key])){lift=true;continue;}result+=(lift?'M':'L')+x(p.time).toFixed(1)+' '+y(p[key]).toFixed(1)+' ';lift=false;}return result;}
+return '<svg class="history" viewBox="0 0 320 147" role="img" aria-label="Son 60 saniyede CPU ve GPU kullanım geçmişi">'+[0,50,100].map(v=>'<line class="history-grid" x1="27" x2="309" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="history-label" x="3" y="'+(y(v)+3)+'">'+v+'</text>').join('')+'<path class="history-path" d="'+line('cpu')+'"/><path class="history-path secondary" d="'+line('gpu')+'"/><text class="history-label" x="27" y="138">−60 sn</text><text class="history-label" x="284" y="138">Şimdi</text></svg><div class="legend"><span><i></i>CPU'+((data.devices||[]).filter(d=>d.category==='cpu').length>1?' 1':'')+'</span><span><i class="secondary"></i>GPU'+((data.devices||[]).filter(d=>d.category==='gpu').length>1?' 1':'')+'</span></div>';
+}
+function drawOverview(data){const all=data.devices||[],power=DiviiaModel.power(data,overrides),available=['live','partial'].includes(data.state),cpu=all.filter(d=>d.category==='cpu'),gpu=all.filter(d=>d.category==='gpu'),ram=all.filter(d=>d.category==='ram'),boards=all.filter(d=>d.category==='motherboard');
+const historyMarkup=drawHistory(data);let gauges='';
+for(const [devices,label]of [[cpu,'CPU'],[gpu,'GPU']])devices.forEach((d,i)=>{gauges+=gauge(d,label+(devices.length>1?' '+(i+1):''),get(d,'usage','%'),value(get(d,'temperature','°C').value,'°C'));});
+for(const d of ram){const frequency=DiviiaModel.ramFrequency(d);gauges+=gauge(d,'RAM',get(d,'usage','%'),'<small>'+esc(d.properties?.['Bellek türü']||'')+'</small> · '+value(available?frequency.value:null,frequency.unit));}
+if(all.length){const m=power.main,maximum=valid(m.value)?Math.max(250,Math.ceil(m.value/250)*250):250;gauges+='<article class="gauge '+(valid(m.value)?'':'unavailable')+'" data-gauge="power">'+dial(m.value,'W','PSU',maximum,m.kind==='Estimated')+'<div class="gauge-secondary">'+(m.kind==='Estimated'?'<span class="power-tag">Tahmini</span>':'')+esc(m.label)+'</div><div class="gauge-name">'+(m.kind==='Measured'?'PSU sensörü':'CPU · GPU · RAM · Anakart · Diskler')+'</div><button type="button" class="gauge-button" data-open-device="power-summary">Daha fazla</button></article>';}
+const systemRow=(name,description)=>'<div class="system-row"><span>'+esc(name)+'</span><strong>'+esc(description||'—')+'</strong></div>';
+const information=systemRow('İşlemci',cpu.map(d=>d.name).join(' / '))+systemRow('Ekran kartı',gpu.map(d=>d.name).join(' / '))+systemRow('Bellek',ram.map(d=>d.name+(d.properties?.['Bellek türü']?' · '+d.properties['Bellek türü']:'')).join(' / '))+systemRow('Anakart',boards.map(d=>d.name).join(' / '));
+const temperatures=[];cpu.forEach((d,i)=>temperatures.push({...get(d,'temperature','°C'),label:'CPU'+(cpu.length>1?' '+(i+1):'')}));gpu.forEach((d,i)=>temperatures.push({...get(d,'temperature','°C'),label:'GPU'+(gpu.length>1?' '+(i+1):'')}));
+boards.forEach(d=>{const m=boardTemperature(d);temperatures.push({...m,label:m.key==='board-channel'?'Anakart · '+m.label:'Anakart'});const vrm=named(d,'vrm',['VRM','VR MOS','MOS','VRM MOS','CPU VRM']);if(valid(vrm.value))temperatures.push({...vrm,label:'VRM'});});
+const thermal=temperatures.map(m=>'<div class="thermal" title="'+esc(m.source||m.label)+'"><div class="thermal-tube"><i style="--fill:'+(valid(m.value)?Math.max(0,Math.min(100,m.value)):0)+'%"></i></div><span class="thermal-name">'+esc(m.label)+'</span><span class="thermal-value">'+value(m.value,'°C')+'</span></div>').join('');
+return (gauges?'<section class="gauges" aria-label="Kullanım göstergeleri">'+gauges+'</section>':'')+'<section class="insights"><article class="insight"><h2>Sistem performansı</h2>'+historyMarkup+'</article><article class="insight"><h2>Sistem bilgileri</h2>'+information+'</article><article class="insight"><h2>Sıcaklıklar</h2><div class="thermometers">'+thermal+'</div></article></section>';
+}
+// Keep the SVG and needle elements alive across sensor updates so the browser
+// can interpolate from the currently displayed angle to the latest reading.
+function updateOverview(data){
+const next=document.createElement('template');next.innerHTML=drawOverview(data);
+const existing=[...overview.querySelectorAll('.gauge')],incoming=[...next.content.querySelectorAll('.gauge')];
+const identity=g=>(g.dataset.device||g.dataset.gauge);
+if(!existing.length||existing.length!==incoming.length||existing.some((g,i)=>identity(g)!==identity(incoming[i]))){overview.replaceChildren(next.content);return;}
+for(let i=0;i<existing.length;i++){
+const current=existing[i],fresh=incoming[i];current.className=fresh.className;
+const svg=current.querySelector('.dial'),nextSvg=fresh.querySelector('.dial');svg.setAttribute('aria-label',nextSvg.getAttribute('aria-label'));svg.dataset.fraction=nextSvg.dataset.fraction;
+current.querySelector('.dial-needle').style.transform=fresh.querySelector('.dial-needle').style.transform;
+current.querySelector('.dial-light').setAttribute('stroke-dasharray',fresh.querySelector('.dial-light').getAttribute('stroke-dasharray'));
+for(const selector of ['.dial-caption','.dial-number','.gauge-secondary','.gauge-name']){const a=current.querySelector(selector),b=fresh.querySelector(selector);if(a.innerHTML!==b.innerHTML)a.innerHTML=b.innerHTML;if(b.hasAttribute('title'))a.title=b.title;}
+const scales=current.querySelectorAll('.dial-scale');fresh.querySelectorAll('.dial-scale').forEach((s,j)=>{scales[j].textContent=s.textContent;});
+}
+overview.querySelector('.insights').replaceWith(next.content.querySelector('.insights'));
+}
+function setView(next,deviceId=null){view=next;detailFocus=deviceId;if(deviceId)opened.add(deviceId);if(lastData)render(lastData);window.scrollTo({top:0,behavior:'instant'});if(deviceId)[...grid.querySelectorAll('details[data-detail]')].find(d=>d.dataset.detail===deviceId)?.querySelector('summary')?.focus({preventScroll:true});}
+function render(data){lastData=data;const all=data.devices||[];
+for(const s of all.flatMap(d=>d.sensors||[]))if(s.type==='Fan'&&valid(s.value)&&s.value>0)seenFans.add(s.id);
+const focusId=document.activeElement?.closest('details[data-detail]')?.dataset.detail;
+const active=document.activeElement,editing=active?.dataset.estimate,editingValue=editing?active.value:null;
+updateOverview(data);overview.hidden=view!=='monitor';
+const ordinary=view==='hardware'?all.filter(d=>d.category!=='psu'&&d.category!=='virtual-memory'&&(!detailFocus||d.id===detailFocus)).map(d=>card(d,all)).join(''):'';
+const powerMarkup=view==='hardware'&&(!detailFocus||detailFocus==='power-summary')&&all.length?powerCard(data):'';
+grid.hidden=view!=='hardware';grid.innerHTML=ordinary+powerMarkup||(view==='hardware'?'<div class="empty-state"><strong>Donanım hazırlanıyor</strong></div>':'');
+if(editing){const input=[...grid.querySelectorAll('[data-estimate]')].find(i=>i.dataset.estimate===editing);if(input){input.value=editingValue;input.focus({preventScroll:true});}}
+else if(focusId){[...grid.querySelectorAll('details[data-detail]')].find(d=>d.dataset.detail===focusId)?.querySelector('summary')?.focus({preventScroll:true});}
+grid.dataset.state=data.state;devicesToggle.setAttribute('aria-pressed',String(view==='hardware'));
+document.getElementById('detail-navigation').hidden=view!=='hardware';document.getElementById('details-title').textContent=detailFocus?(detailFocus==='power-summary'?'Güç ayrıntıları':all.find(d=>d.id===detailFocus)?.name||'Donanım ayrıntıları'):'Donanım ve depolama';
+notices.innerHTML=(data.issues||[]).filter(i=>i.code==='simulation').map(i=>'<div class="notice test">'+esc(i.message)+'</div>').join('');
+}
+function invalidate(){if(expired)return;expired=true;if(lastData)render({...lastData,state:'disconnected',devices:lastData.devices.map(d=>({...d,metrics:d.metrics.map(m=>({...m,value:null,state:'stale'})),sensors:d.sensors.map(s=>({...s,value:null,state:'stale'}))})),issues:(lastData.issues||[]).filter(i=>i.code==='simulation')});else{grid.dataset.state='disconnected';grid.innerHTML='<div class="empty-state">—</div>';}}
+async function refresh(){if(fetching)return;fetching=true;clearTimeout(timer);const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4000);try{const response=await fetch('/api/'+token,{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();lastReceived=performance.now();expired=false;render(data);}catch{invalidate();}finally{clearTimeout(timeout);fetching=false;timer=setTimeout(refresh,1000);}}
+// Ignore queued toggle events from detached previous renders.
+grid.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[data-detail]')||!d.isConnected)return;if(d.open)opened.add(d.dataset.detail);else opened.delete(d.dataset.detail);},true);
+devicesToggle.addEventListener('click',()=>setView(view==='hardware'&&!detailFocus?'monitor':'hardware'));
+document.getElementById('back-to-monitor').addEventListener('click',()=>{setView('monitor');devicesToggle.focus({preventScroll:true});});
+const compactThemes=matchMedia('(max-width:1000px)');
+function arrangeThemes(){themeMenu.open=!compactThemes.matches;}
+arrangeThemes();compactThemes.addEventListener('change',arrangeThemes);
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{applyTheme(b.dataset.themeChoice);if(compactThemes.matches){themeMenu.open=false;themeMenu.querySelector('summary').focus({preventScroll:true});}}));
+document.addEventListener('click',e=>{if(compactThemes.matches&&!themeMenu.contains(e.target))themeMenu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&compactThemes.matches&&themeMenu.open){themeMenu.open=false;themeMenu.querySelector('summary').focus({preventScroll:true});}});
+overview.addEventListener('click',e=>{const button=e.target.closest('[data-open-device]');if(button)setView('hardware',button.dataset.openDevice);});
+function saveEstimate(input){const v=input.value.trim()===''?NaN:Number(input.value);if(!valid(v)||v<0||v>5000)return false;overrides[input.dataset.estimate]=v;try{localStorage.setItem('diviia.power',JSON.stringify(overrides));}catch{}return true;}
+grid.addEventListener('input',e=>{if(e.target.isConnected&&e.target.matches?.('[data-estimate]'))saveEstimate(e.target);});
+grid.addEventListener('change',e=>{const input=e.target;if(!input.isConnected||!input.matches?.('[data-estimate]'))return;if(!saveEstimate(input)){input.blur();if(lastData)render(lastData);}});
+grid.addEventListener('click',e=>{if(!e.target.matches?.('[data-reset-power]'))return;overrides={};try{localStorage.removeItem('diviia.power');}catch{}if(lastData)render(lastData);});
+document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch{}});
+document.addEventListener('fullscreenchange',()=>document.getElementById('fullscreen').textContent=document.fullscreenElement?'↙':'⛶');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(lastReceived&&performance.now()-lastReceived>5000)invalidate();refresh();}});setInterval(()=>{if(lastReceived&&performance.now()-lastReceived>5000)invalidate();},500);refresh();
+})();
+</script></body></html>
+
+

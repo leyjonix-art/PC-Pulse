@@ -1,0 +1,155 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net472;net481;netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+	<LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Description>A toolkit for accessing RAMs SPD.</Description>
+    <Copyright>Florian K.</Copyright>
+    <PackageProjectUrl>https://github.com/Blacktempel/RAMSPDToolkit</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Blacktempel/RAMSPDToolkit</RepositoryUrl>
+    <PackageTags>ram; spd; tookit; thermal; sensor; ram temperature; ram thermal data; thermal sensor; monitoring; system; i2c; smbus; intel; amd</PackageTags>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <AssemblyVersion>1.6.1</AssemblyVersion>
+    <FileVersion>1.6.1</FileVersion>
+    <Version>$(AssemblyVersion)</Version>
+    <PackageIcon>packageicon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Configurations>Debug;Release;Release_NDD</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' != 'Release_NDD'">
+    <AssemblyName>$(MSBuildProjectName)</AssemblyName>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release_NDD'">
+    <AssemblyName>$(MSBuildProjectName)-NDD</AssemblyName>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net472|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net472|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release_NDD|net472|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+    <DefineConstants>$(DefineConstants);RELEASE_NDD</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net8.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release_NDD|net8.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+    <DefineConstants>$(DefineConstants);RELEASE_NDD</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net481|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net481|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release_NDD|net481|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+    <DefineConstants>$(DefineConstants);RELEASE_NDD</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|netstandard2.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|netstandard2.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release_NDD|netstandard2.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+    <DefineConstants>$(DefineConstants);RELEASE_NDD</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release_NDD|net9.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+    <DefineConstants>$(DefineConstants);RELEASE_NDD</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release_NDD|net10.0|AnyCPU'">
+    <NoWarn>1701;1702;0649;8632;8500;1591</NoWarn>
+    <DefineConstants>$(DefineConstants);RELEASE_NDD</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\WinRing0.dll.gz" />
+    <None Remove="Resources\WinRing0.sys.gz" />
+    <None Remove="Resources\WinRing0x64.dll.gz" />
+    <None Remove="Resources\WinRing0x64.sys.gz" />
+    <None Remove="Resources\SmbusI801.gz" />
+    <None Remove="Resources\SmbusNCT6793.gz" />
+    <None Remove="Resources\SmbusPIIX4.gz" />
+    <None Remove="Resources\SmbusIntelSkylakeIMC.gz" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' != 'Release_NDD'">
+    <EmbeddedResource Include="Resources\WinRing0.dll.gz" />
+    <EmbeddedResource Include="Resources\WinRing0.sys.gz" />
+    <EmbeddedResource Include="Resources\WinRing0x64.dll.gz" />
+    <EmbeddedResource Include="Resources\WinRing0x64.sys.gz" />
+    <EmbeddedResource Include="Resources\SmbusI801.gz" />
+    <EmbeddedResource Include="Resources\SmbusNCT6793.gz" />
+    <EmbeddedResource Include="Resources\SmbusPIIX4.gz" />
+    <EmbeddedResource Include="Resources\SmbusIntelSkylakeIMC.gz" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlackSharp.Core" Version="1.2.0" />
+    <PackageReference Include="System.Management" Version="10.0.11" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Resources\packageicon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>

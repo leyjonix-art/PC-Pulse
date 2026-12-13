@@ -1,0 +1,34 @@
+**/bin/
+**/obj/
+.vs/
+publish/
+dist/
+tooling/
+tests/*runtime*/
+tests/*connection*.json
+tests/*snapshot*.json
+tests/*diagnostic*.json
+
+# Local connection data, captures and test output
+**/current-connection.json
+**/connection.json
+**/snapshot.json
+**/diagnostic.json
+/verification/*
+!/verification/v211-browser.cjs
+!/verification/v212-smoke.cjs
+*.log
+
+# Local development files
+node_modules/
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+
+# PC-Pulse distribution files
+/KaynakKod.zip
+Diviia_Monitor_Setup_x64.exe
+Diviia_Monitor_Setup_x64.rar
+Diviia_Monitor_Portable_x64.zip

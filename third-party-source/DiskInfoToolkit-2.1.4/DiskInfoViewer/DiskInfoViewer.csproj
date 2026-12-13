@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>Resources\Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaXaml Remove="Models\**" />
+    <Compile Remove="Models\**" />
+    <EmbeddedResource Remove="Models\**" />
+    <None Remove="Models\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.1" />
+    <PackageReference Include="BlackSharp.Core" Version="1.2.0" />
+    <PackageReference Include="BlackSharp.UI.Avalonia" Version="1.2.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+	
+  <ItemGroup>
+	<AvaloniaResource Include="Resources/Icon.ico" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <Content Include="Resources\Icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DiskInfoToolkit\DiskInfoToolkit.csproj" />
+  </ItemGroup>
+
+  <!--<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="for %25%25i in (&quot;$(SolutionDir).&quot;) do set Solution=%25%25~nxi&#xD;&#xA;set DEST=&quot;V:\%25Solution%25\$(ProjectName)\bin\$(ConfigurationName)\$(TargetFramework)\\&quot;&#xD;&#xA;robocopy &quot;$(TargetDir)\&quot; %25DEST%25 /E /XO /XD &quot;ref&quot; &quot;obj&quot; &gt; nul&#xD;&#xA;if %25ERRORLEVEL%25 LEQ 7 exit /b 0" />
+  </Target>-->
+</Project>

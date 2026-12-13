@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>Resources\app.manifest</ApplicationManifest>
+    <Description>Sample application for RAMSPDToolkit.</Description>
+    <Copyright>Florian K.</Copyright>
+    <Configurations>Debug;Release</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RAMSPDToolkit\RAMSPDToolkit.csproj" />
+  </ItemGroup>
+
+</Project>
