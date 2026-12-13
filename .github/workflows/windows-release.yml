@@ -10,6 +10,9 @@ jobs:
   build:
     runs-on: windows-2025
     timeout-minutes: 20
+    env:
+      # Use only the SDK pinned for the checked-in NuGet lock files.
+      DOTNET_INSTALL_DIR: ${{ runner.temp }}/pc-pulse-dotnet
 
     steps:
       - name: Check out source
@@ -21,6 +24,7 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+          skip-lts-prepass: true
 
       - name: Build, test, and package Windows x64
         shell: pwsh
@@ -29,7 +33,8 @@ jobs:
           if (!(Test-Path -LiteralPath $compiler -PathType Leaf)) {
             throw 'Inno Setup 6 is missing from the Windows runner.'
           }
-          .\build.ps1 -InnoCompiler $compiler
+          $dotnet = Join-Path $env:DOTNET_INSTALL_DIR 'dotnet.exe'
+          .\build.ps1 -Dotnet $dotnet -InnoCompiler $compiler
 
           $core = (Get-Content -LiteralPath 'dist/core-results.json' -Raw | ConvertFrom-Json).passed
           $integration = (Get-Content -LiteralPath 'dist/integration-results.json' -Raw | ConvertFrom-Json).passed
